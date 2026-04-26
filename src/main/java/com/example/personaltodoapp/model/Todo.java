@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -29,6 +30,7 @@ public class Todo {
 
     @NotNull(message = "Due date không được để trống")
     @FutureOrPresent(message = "Due date phải là ngày hiện tại hoặc trong tương lai")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Column(name = "due_date")
     private LocalDate dueDate;
 

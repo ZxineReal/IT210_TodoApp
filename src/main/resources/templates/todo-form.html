@@ -16,7 +16,9 @@
     </style>
 </head>
 <body>
-<form th:action="@{/add}" th:object="${todo}" method="post">
+<form th:object="${todo}" method="post" th:attr="action=${todo.id == null ? '/add' : '/update/' + todo.id}">
+    <input type="hidden" th:field="*{id}">
+
     <div class="form-group">
         <label for="">Content</label>
         <input th:field="*{content}" type="text" class="form-control">

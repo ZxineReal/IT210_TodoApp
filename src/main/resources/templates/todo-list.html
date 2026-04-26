@@ -11,6 +11,12 @@
           integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 </head>
 <body>
+<div th:if="${message}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+    <span th:text="${message}"></span>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
 <div>
     <a th:href="@{/add}">Thêm mới</a>
 </div>
@@ -22,6 +28,7 @@
         <th>DueDate</th>
         <th>Status</th>
         <th>Priority</th>
+        <th colspan="2">Action</th>
     </tr>
     </thead>
     <tbody>
@@ -31,6 +38,8 @@
         <td th:text="${t.dueDate}"></td>
         <td th:text="${t.status}"></td>
         <td th:text="${t.priority}"></td>
+        <td><a th:href="@{/edit/{id}(id=${t.id})}">Sửa</a></td>
+        <td><a th:href="@{/delete/{id}(id=${t.id})}" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a></td>
     </tr>
 
     </tbody>
